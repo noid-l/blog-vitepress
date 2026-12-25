@@ -1,7 +1,7 @@
 {
   "name": "shuo-blog",
-  "installCommand": "npm install",
-  "buildCommand": "npm run build",
+  "installCommand": "bun install --frozen-lockfile",
+  "buildCommand": "bun run build",
   "assets": {
     "directory": "./docs/.vitepress/dist",
     "notFoundStrategy": "singlePageApplication",

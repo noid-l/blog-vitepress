@@ -1,6 +1,6 @@
 import { createContentLoader } from "vitepress";
 import { z } from "zod";
-import { getReadingTime } from "../theme/utils/date";
+import { getReadingTime } from "../theme/utils/date.ts";
 
 export const PostFrontmatterSchema = z.object({
   title: z.string().min(1, "标题不能为空"),

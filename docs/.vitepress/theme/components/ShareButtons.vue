@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useRoute, useData } from "vitepress";
 import { computed, ref } from "vue";
-import { SITE_URL } from "../../site";
+import { SITE_URL } from "../../site.ts";
 
 const route = useRoute();
 const { page } = useData();

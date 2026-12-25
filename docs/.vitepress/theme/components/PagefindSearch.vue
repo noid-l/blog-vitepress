@@ -1,5 +1,9 @@
 <script setup lang="ts">
-import { onMounted, ref } from "vue";
+import { onMounted, onUnmounted, ref } from "vue";
+
+interface PagefindUIInstance {
+  destroy(): void;
+}
 
 declare global {
   interface Window {
@@ -9,13 +13,16 @@ declare global {
       showSubResults?: boolean;
       resetStyles?: boolean;
       translations?: Record<string, string>;
-    }) => unknown;
+    }) => PagefindUIInstance;
   }
 }
 
 const container = ref<HTMLElement | null>(null);
 const status = ref<"idle" | "ready" | "unsupported" | "error">("idle");
 const errorMessage = ref("");
+
+// 持有实例，卸载时销毁以释放其内部资源（进行中的搜索、全局事件监听等）
+let pagefindUI: PagefindUIInstance | null = null;
 
 function ensureStylesheet(href: string) {
   if (document.querySelector(`link[href="${href}"]`)) return;
@@ -74,7 +81,7 @@ onMounted(async () => {
       throw new Error("Pagefind UI runtime unavailable");
     }
 
-    new window.PagefindUI({
+    pagefindUI = new window.PagefindUI({
       element: container.value,
       showImages: false,
       showSubResults: true,
@@ -89,6 +96,11 @@ onMounted(async () => {
     status.value = "error";
     errorMessage.value = error instanceof Error ? error.message : "未知错误";
   }
+});
+
+onUnmounted(() => {
+  pagefindUI?.destroy();
+  pagefindUI = null;
 });
 </script>
 

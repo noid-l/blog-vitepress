@@ -2,8 +2,8 @@
 
 > 一个基于 VitePress 和 Tailwind CSS 4 的现代化个人博客系统
 
-[![VitePress](https://img.shields.io/badge/VitePress-2.0.0--alpha.20-blue)](https://vitepress.dev/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.3.3-38B2AC)](https://tailwindcss.com/)
+[![VitePress](https://img.shields.io/badge/VitePress-2.0.0--alpha.21-blue)](https://vitepress.dev/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.3.5-38B2AC)](https://tailwindcss.com/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178C6)](https://www.typescriptlang.org/)
 [![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 
@@ -17,26 +17,26 @@
 
 ### 核心技术
 
-- **构建框架**: VitePress 2.0.0-alpha.20 - 基于 Vite 8 的静态站点生成器
-- **CSS 框架**: Tailwind CSS 4.3.3 - 实用优先的 CSS 框架
-- **开发语言**: TypeScript 5.9.3 - 严格模式，完整类型安全
+- **构建框架**: VitePress 2.0.0-alpha.21 - 基于 Vite 8 的静态站点生成器
+- **CSS 框架**: Tailwind CSS 4.3.5 - 实用优先的 CSS 框架
+- **开发语言**: TypeScript 7.1.2 - 严格模式，类型检查覆盖 `.vue` 与 Markdown 模板
 - **包管理器**: Bun - 快速的 JavaScript 运行时和包管理器
 
 ### 主要依赖
 
-- **pagefind** 1.5.2 - 静态全文搜索引擎
+- **pagefind** 1.6.0 - 静态全文搜索引擎
 - **rss** 1.2.2 - RSS feed 生成
 - **mermaid** 11.17.2 + **vitepress-plugin-mermaid** 2.0.17 - Markdown Mermaid 图表支持
-- **vitepress-plugin-llms** 1.14.0 - 自动生成 LLM 友好的 Markdown 文档及索引（llms.txt / llms-full.txt）
-- **zod** 4.6.2 - 运行时数据验证
+- **vitepress-plugin-llms** 1.15.0 - 自动生成 LLM 友好的 Markdown 文档及索引（llms.txt / llms-full.txt）
+- **zod** 4.6.7 - 运行时数据验证
 - **gray-matter** 4.0.3 - Markdown frontmatter 解析
 
 ### 开发工具
 
-- **Oxlint** 1.82.0 - 高性能 Rust 代码质量检查
-- **Oxfmt** 0.67.0 - 高性能 Rust 代码格式化
-- **vue-tsc** 3.3.11 - Vue + TypeScript 类型检查
-- **TypeScript** 5.9.3 - 严格模式类型检查
+- **Oxlint** 1.99.0 - 高性能 Rust 代码质量检查
+- **Oxfmt** 0.84.0 - 高性能 Rust 代码格式化
+- **TypeScript** 7.1.2 - 原生编译器，负责类型检查
+- **@vue/content-mapper** 4.0.0-alpha.19 - Vue Language Tools v4，让 `tsc` 直接检查 `.vue` 与 Markdown 模板
 
 ## 项目结构
 
@@ -46,6 +46,7 @@
 │   ├── .vitepress/               # VitePress 配置和主题
 │   │   ├── config.mts           # 主配置文件
 │   │   ├── site.ts              # 站点元数据
+│   │   ├── env.d.ts             # 全局注册组件的类型声明
 │   │   ├── rss.ts               # RSS 生成器
 │   │   ├── pagefind.ts          # 搜索索引生成器
 │   │   ├── data/                # 数据加载器
@@ -65,7 +66,9 @@
 ├── scripts/                      # 构建脚本
 │   └── clean.mjs                # 清理脚本
 ├── package.json
-├── tsconfig.json
+├── tsconfig.json                # TypeScript 解决方案文件（引用下面两个子项目）
+├── tsconfig.app.json            # 浏览器端与 Markdown 的类型配置（contentMappers）
+├── tsconfig.node.json           # 构建脚本端类型配置
 └── esa.jsonc                    # ESA 部署配置
 ```
 
@@ -109,20 +112,13 @@
 
 ### 环境要求
 
-- Node.js 18+ 或 Bun
-- pnpm、npm 或 bun 包管理器
+- Node.js 20.19+ 或 22.12+（Vite 8 的要求）
+- Bun（项目唯一的包管理器）
 
 ### 安装依赖
 
 ```bash
-# 使用 bun（推荐）
-bun install
-
-# 或使用 npm
-npm install
-
-# 或使用 pnpm
-pnpm install
+bun install --frozen-lockfile
 ```
 
 ### 开发
@@ -130,9 +126,6 @@ pnpm install
 ```bash
 # 启动开发服务器
 bun run dev
-
-# 或
-npm run dev
 ```
 
 访问 `http://localhost:5173` 查看站点
@@ -140,11 +133,8 @@ npm run dev
 ### 构建
 
 ```bash
-# 完整构建（清理 + OG图片 + VitePress构建）
+# 完整构建（清空产物 + VitePress 构建 + RSS + Pagefind 索引）
 bun run build
-
-# 或
-npm run build
 ```
 
 ### 预览
@@ -152,9 +142,6 @@ npm run build
 ```bash
 # 预览构建产物
 bun run preview
-
-# 或
-npm run preview
 ```
 
 ### 其他命令
@@ -204,10 +191,10 @@ draft: false
 
 ### 阿里云 ESA 部署
 
-项目配置了阿里云 ESA (Edge Side Architecture) 部署：
+项目配置了阿里云 ESA（边缘安全加速）部署：
 
-1. 构建产物位于 `docs/.vitepress/dist`
-2. 部署配置在 `esa.jsonc`
+1. 部署配置在 `esa.jsonc`：`bun install --frozen-lockfile` 安装依赖，`bun run build` 构建
+2. 构建产物位于 `docs/.vitepress/dist`
 3. 路由模式：SPA (singlePageApplication)
 
 ### 其他平台
@@ -231,13 +218,14 @@ draft: false
 ### 类型安全
 
 - 严格的 TypeScript 配置
+- `.vue` 与 Markdown 模板都纳入类型检查
 - Zod 运行时验证
 - 消除不安全的类型断言
 - 完整的类型推导
 
 ### 开发体验
 
-- ESLint + Prettier 代码规范
+- Oxlint + Oxfmt 代码规范
 - 类型检查脚本
 - 清理脚本
 - Vue Composables 复用逻辑

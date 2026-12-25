@@ -12,8 +12,9 @@ type PostItem = (typeof posts)[number]
 const tagMap = new Map<string, PostItem[]>()
 for (const post of posts) {
   for (const tag of post.tags ?? []) {
-    if (!tagMap.has(tag)) tagMap.set(tag, [])
-    tagMap.get(tag).push(post)
+    const tagged = tagMap.get(tag) ?? []
+    tagged.push(post)
+    tagMap.set(tag, tagged)
   }
 }
 
@@ -24,8 +25,6 @@ const sections = [...tagMap.entries()]
     items,
     anchor: `tag-${encodeURIComponent(tag).toLowerCase()}`
   }))
-
-const totalPosts = posts.length
 </script>
 
 <div class="home-shell">

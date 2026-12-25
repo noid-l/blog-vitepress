@@ -1,11 +1,4 @@
 {
-  "compilerOptions": {
-    "module": "ESNext",
-    "moduleResolution": "bundler",
-    "target": "ESNext",
-    "strict": true,
-    "skipLibCheck": true,
-    "types": ["vite/client"]
-  },
-  "include": ["docs/.vitepress/**/*.ts", "docs/.vitepress/**/*.vue"]
+  "files": [],
+  "references": [{ "path": "./tsconfig.app.json" }, { "path": "./tsconfig.node.json" }]
 }

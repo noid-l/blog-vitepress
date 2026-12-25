@@ -58,10 +58,9 @@ export function getReadingTime(content: string, wordsPerMinute: number = 400): n
 /**
  * 格式化为相对时间（如 "3 天前"）
  * @param date - ISO 8601 日期字符串
- * @param locale - 地区代码，默认 zh-CN
  * @returns 相对时间字符串
  */
-export function formatRelativeTime(date: string, locale: string = "zh-CN"): string {
+export function formatRelativeTime(date: string): string {
   const d = new Date(date);
   const now = new Date();
   const diffMs = now.getTime() - d.getTime();

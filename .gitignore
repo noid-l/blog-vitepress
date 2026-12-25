@@ -13,5 +13,10 @@ docs/public/og/*.png
 .env.local
 .env.*.local
 
+# Lockfiles of other package managers (this project uses bun only)
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+
 # User scripts
 batp_fixed.sh

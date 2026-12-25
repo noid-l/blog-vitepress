@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useRoute } from "vitepress";
 import { computed } from "vue";
-import { SITE_URL } from "../../site";
+import { SITE_URL } from "../../site.ts";
 
 const route = useRoute();
 const fullUrl = computed(() => `${SITE_URL}${route.path}`);
@@ -16,9 +16,7 @@ const fullUrl = computed(() => `${SITE_URL}${route.path}`);
       >
       许可协议发布，转载请注明出处。
     </p>
-    <p>
-      原文链接：<a :href="fullUrl">{{ fullUrl }}</a>
-    </p>
+    <p>原文链接：<a :href="fullUrl">{{ fullUrl }}</a></p>
     <div class="post-footer-badges">
       <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">
         <img

@@ -1,0 +1,35 @@
+{
+  "extends": "@vue/tsconfig/tsconfig.dom.json",
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
+    "types": ["vite/client"],
+    "allowArbitraryExtensions": true,
+
+    // Vite 只做单文件转译、不携带类型信息，要求显式开启
+    "isolatedModules": true,
+
+    /* Linting */
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "erasableSyntaxOnly": true,
+    "noFallthroughCasesInSwitch": true
+  },
+
+  // Vue Language Tools v4：把 .vue 与 VitePress Markdown 映射成 TypeScript 可检查的代码，
+  // 需用 tsc --runExternalCode 运行；未声明的组件、传错的 props 都会报错
+  "contentMappers": [
+    { "package": "@vue/content-mapper", "extensions": [".vue"] },
+    {
+      "package": "@vue/content-mapper",
+      "extensions": [".md"],
+      "options": { "format": "vitepress" }
+    }
+  ],
+
+  "include": [
+    "docs/.vitepress/theme/**/*.ts",
+    "docs/.vitepress/theme/**/*.vue",
+    "docs/.vitepress/env.d.ts",
+    "docs/**/*.md"
+  ]
+}

@@ -20,6 +20,6 @@ export async function generatePagefind(outDir: string): Promise<void> {
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
     console.error("❌ Pagefind index generation failed:", message);
-    throw new Error(`Pagefind indexing failed: ${message}`);
+    throw new Error(`Pagefind indexing failed: ${message}`, { cause: error });
   }
 }

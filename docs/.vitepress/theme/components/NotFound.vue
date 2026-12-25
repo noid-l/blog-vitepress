@@ -1,9 +1,3 @@
-<script setup lang="ts">
-import { useData } from "vitepress";
-
-const { site } = useData();
-</script>
-
 <template>
   <div class="not-found">
     <div class="feature-panel not-found-panel">

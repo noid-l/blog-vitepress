@@ -2,7 +2,7 @@ import { createContentLoader } from "vitepress";
 import { writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import RSS from "rss";
-import { SITE_URL, SITE_TITLE, SITE_DESCRIPTION } from "./site";
+import { SITE_URL, SITE_TITLE, SITE_DESCRIPTION } from "./site.ts";
 
 interface VitePressPost {
   url: string;

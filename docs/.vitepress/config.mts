@@ -2,43 +2,9 @@ import { defineConfig, type HeadConfig } from "vitepress";
 import { withMermaid } from "vitepress-plugin-mermaid";
 import llmstxt from "vitepress-plugin-llms";
 import tailwindcss from "@tailwindcss/vite";
-import { generateRSS } from "./rss";
-import { generatePagefind } from "./pagefind";
-import { SITE_URL, SITE_TITLE, SITE_DESCRIPTION, GA_ID } from "./site";
-import { rmSync } from "node:fs";
-import { resolve, dirname } from "node:path";
-import { fileURLToPath } from "node:url";
-import type { Plugin } from "vite";
-
-const __dirname = dirname(fileURLToPath(import.meta.url));
-const rootDir = resolve(__dirname, "../..");
-const distDir = resolve(rootDir, "docs/.vitepress/dist");
-
-function cleanDist() {
-  console.log("🧹 清理构建产物...");
-  try {
-    rmSync(distDir, { recursive: true, force: true });
-    console.log("✅ 构建产物已清理");
-  } catch (error) {
-    console.log("ℹ️  构建产物目录不存在");
-  }
-}
-
-// 自定义 Vite 插件，在构建开始前清理构建产物
-let buildStartExecuted = false;
-function buildStartPlugin(): Plugin {
-  return {
-    name: "vitepress-build-start",
-    buildStart() {
-      // 防止重复执行（VitePress 会调用两次 buildStart）
-      if (buildStartExecuted) return;
-      buildStartExecuted = true;
-
-      // 清理旧的构建产物
-      cleanDist();
-    },
-  };
-}
+import { generateRSS } from "./rss.ts";
+import { generatePagefind } from "./pagefind.ts";
+import { SITE_URL, SITE_TITLE, SITE_DESCRIPTION, GA_ID } from "./site.ts";
 
 export default withMermaid(
   defineConfig({
@@ -61,8 +27,19 @@ export default withMermaid(
           title: SITE_TITLE,
           description: SITE_DESCRIPTION,
         }),
-        buildStartPlugin(),
       ],
+
+      // 开发服务器启动时预转换每个页面都会加载的主题文件，避免首次打开时的转换瀑布
+      server: {
+        warmup: {
+          clientFiles: ["./.vitepress/theme/**/*.{ts,vue}"],
+        },
+      },
+
+      // 默认阈值 500 kB；mermaid 主 chunk 按需懒加载、约 640 kB，会稳定触发告警
+      build: {
+        chunkSizeWarningLimit: 700,
+      },
     },
 
     head: [
