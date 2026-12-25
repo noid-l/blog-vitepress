@@ -134,4 +134,4 @@ description: 文章摘要
 
 `esa.jsonc` 配置 ESA 部署：`bun install --frozen-lockfile` 安装依赖，`bun run build` 构建，产物目录为 `docs/.vitepress/dist`，使用 SPA 模式 (`notFoundStrategy: "singlePageApplication"`)。
 
-ESA 官方文档列出的 `installCommand` 支持包管理器包含 bun，但未注明构建环境里的 bun 版本。若 ESA 构建因 bun 版本过旧而失败，可临时把这两项改回 `npm install` 与 `npm run build`。
+推送到 `main` 后 ESA 自动构建并发布，约 3 分钟上线。bun 构建已于 2026-12-25 线上验证，产物哈希与本地构建一致。确认是否上线：请求本地 `dist/index.html` 里的新资源 URL（如 `/assets/app.<hash>.js`），返回 JavaScript 即已发布；首页 HTML 可能被边缘缓存，不能作为依据。若 ESA 构建失败，可临时把这两项改回 `npm install` 与 `npm run build`（已验证可行，但 npm 会自行解析依赖，不复现锁文件版本）。
